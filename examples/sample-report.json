@@ -1,0 +1,100 @@
+{
+  "tool": "netscan",
+  "version": "1.0.0",
+  "generated_at": "2026-11-28T01:43:18.823234+00:00",
+  "targets": [
+    "127.0.0.1"
+  ],
+  "ports_scanned": 6,
+  "duration_s": 0.5,
+  "public_scope": false,
+  "risk_score": 91,
+  "severity_counts": {
+    "critical": 1,
+    "high": 2,
+    "medium": 1,
+    "low": 1,
+    "info": 1
+  },
+  "hosts": [
+    {
+      "address": "127.0.0.1",
+      "open_ports": [
+        3306,
+        6379,
+        8888,
+        9200
+      ],
+      "scan_seconds": 0.5,
+      "banners": {}
+    }
+  ],
+  "findings": [
+    {
+      "id": "port-6379",
+      "title": "redis reachable on the network",
+      "severity": "critical",
+      "host": "127.0.0.1",
+      "port": 6379,
+      "category": "exposed-service",
+      "evidence": "Redis has no authentication by default, and an open instance is routinely used to write SSH keys or cron jobs on the host.",
+      "remediation": "Bind Redis to localhost, set requirepass, and block 6379 at the firewall.",
+      "cwe": ""
+    },
+    {
+      "id": "port-3306",
+      "title": "mysql reachable on the network",
+      "severity": "high",
+      "host": "127.0.0.1",
+      "port": 3306,
+      "category": "exposed-service",
+      "evidence": "A database port reachable from the network widens the attack surface to credential brute force.",
+      "remediation": "Bind MySQL to localhost or a private interface and restrict it by source IP.",
+      "cwe": ""
+    },
+    {
+      "id": "port-9200",
+      "title": "elasticsearch reachable on the network",
+      "severity": "high",
+      "host": "127.0.0.1",
+      "port": 9200,
+      "category": "exposed-service",
+      "evidence": "Elasticsearch has no authentication in its default configuration and often holds sensitive indices.",
+      "remediation": "Enable security features, bind to a private interface, and restrict by source IP.",
+      "cwe": ""
+    },
+    {
+      "id": "cleartext-http-8888",
+      "title": "HTTP served without transport encryption",
+      "severity": "medium",
+      "host": "127.0.0.1",
+      "port": 8888,
+      "category": "transport",
+      "evidence": "plain HTTP answered with HTTP/1.0 200 OK",
+      "remediation": "Serve this listener over TLS, redirect the cleartext port to it, and make sure cookies are only set on the encrypted side.",
+      "cwe": "CWE-319"
+    },
+    {
+      "id": "http-headers-8888",
+      "title": "Missing HTTP security headers",
+      "severity": "low",
+      "host": "127.0.0.1",
+      "port": 8888,
+      "category": "misconfiguration",
+      "evidence": "response did not set: HSTS (forces HTTPS), CSP (limits injected script), X-Frame-Options (blocks clickjacking), X-Content-Type-Options (blocks MIME sniffing), Referrer-Policy (limits URL leakage)",
+      "remediation": "Set the missing headers at the web server or reverse proxy. Start with HSTS on the HTTPS listener, then CSP and X-Frame-Options.",
+      "cwe": "CWE-693"
+    },
+    {
+      "id": "banner-8888",
+      "title": "Software version disclosed in HTTP headers",
+      "severity": "info",
+      "host": "127.0.0.1",
+      "port": 8888,
+      "category": "information-disclosure",
+      "evidence": "server: Apache/2.4.29 (Ubuntu)",
+      "remediation": "Trim version strings from Server and X-Powered-By responses.",
+      "cwe": "CWE-200"
+    }
+  ]
+}
