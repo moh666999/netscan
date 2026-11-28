@@ -45,7 +45,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
-      - run: pip install -r requirements-dev.txt
+      - run: pip install -e . -r requirements-dev.txt
       - run: pytest -q
 
   build:
