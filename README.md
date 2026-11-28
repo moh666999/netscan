@@ -1,3 +1,7 @@
+## Disclaimer
+
+Disclaimer: This project is provided for educational purposes only. Use it only on systems you own or have explicit written authorization to test. The author assumes no liability for any misuse or damage arising from the use of this software.
+
 # netscan
 
 A TCP port scanner in Python that turns what it finds into a report a human can act on: which services are exposed, why each one matters, and what to change. Read-only checks, no exploits, and a hard refusal to scan public addresses unless you say so explicitly.
